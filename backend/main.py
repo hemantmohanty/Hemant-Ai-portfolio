@@ -11,7 +11,7 @@ from pypdf import PdfReader
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
-RESUME_PATH = BASE_DIR / "resume" / "Hemant.pdf"
+RESUME_PATH = BASE_DIR / "resume" / "Hemant1.pdf"
 
 load_dotenv(BASE_DIR / ".env")
 my_api_key = os.getenv("GROQ_API_KEY")
