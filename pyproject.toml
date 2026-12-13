@@ -1,10 +1,10 @@
 [project]
 name = "hemantpf"
 version = "0.1.0"
-description = "Add your description here"
+description = "AI Portfolio Chatbot powered by FastAPI and Groq"
 readme = "README.md"
 authors = [
-    { email = "santoshmohanty651@gmail.com" }
+    { name = "Hemant Mohanty", email = "mohantyhemanta68@gmail.com" }
 ]
 requires-python = ">=3.14"
 dependencies = [
@@ -15,9 +15,5 @@ dependencies = [
     "uvicorn>=0.56.0",
 ]
 
-[project.scripts]
-hemantpf = "hemantpf:main"
-
-[build-system]
-requires = ["uv_build>=0.12.9,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
