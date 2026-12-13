@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hemant AI — Portfolio Assistant</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-[#131314] text-[#e3e3e4] h-screen flex flex-col overflow-hidden">
+
+ <header class="flex items-center justify-between px-6 py-4 border-b border-[#282a2c]">
+    <div class="flex items-center gap-3">
+      <img 
+        src="./hemant.jpg" 
+        alt="Hemant Mohanty" 
+        class="w-8 h-8 rounded-full object-cover border border-[#3c4043]"
+      />
+      <span class="text-lg font-medium tracking-tight">
+        Hemant <span class="text-xs bg-[#1e1f20] text-[#9aa0a6] px-2 py-0.5 rounded-full ml-1">Portfolio AI</span>
+      </span>
+    </div>
+    <button id="new-chat-btn" class="text-xs bg-[#1e1f20] hover:bg-[#282a2c] text-[#c4c7c5] px-3.5 py-2 rounded-full transition">
+      + New Chat
+    </button>
+  </header>
+
+  <main id="chat-container" class="flex-1 overflow-y-auto px-4 py-8">
+    <div id="welcome-screen" class="max-w-2xl mx-auto mt-10">
+      <h1 class="text-4xl sm:text-5xl font-semibold tracking-tight mb-2">
+        <span class="gemini-gradient">Hello, Visitor</span>
+      </h1>
+      <p class="text-xl sm:text-2xl text-[#8e918f] mb-10">Ask anything about Hemant's skills, projects & experience.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button class="suggestion-chip text-left p-4 rounded-2xl bg-[#1e1f20] hover:bg-[#282a2c] transition border border-transparent hover:border-[#3c4043]"
+          data-prompt="Give me a quick summary of Hemant's background and tech stack.">
+          <div class="text-sm font-medium text-[#e3e3e3] mb-1">Overview & Tech Stack</div>
+          <div class="text-xs text-[#9aa0a6]">Core languages, tools & engineering focus</div>
+        </button>
+        <button class="suggestion-chip text-left p-4 rounded-2xl bg-[#1e1f20] hover:bg-[#282a2c] transition border border-transparent hover:border-[#3c4043]"
+          data-prompt="What are the key projects Hemant has built?">
+          <div class="text-sm font-medium text-[#e3e3e3] mb-1">Featured Projects</div>
+          <div class="text-xs text-[#9aa0a6]">Explore his software & data engineering work</div>
+        </button>
+        <button class="suggestion-chip text-left p-4 rounded-2xl bg-[#1e1f20] hover:bg-[#282a2c] transition border border-transparent hover:border-[#3c4043]"
+          data-prompt="What is Hemant's education and certification background?">
+          <div class="text-sm font-medium text-[#e3e3e3] mb-1">Education & Credentials</div>
+          <div class="text-xs text-[#9aa0a6]">Academic background and simulations</div>
+        </button>
+        <button class="suggestion-chip text-left p-4 rounded-2xl bg-[#1e1f20] hover:bg-[#282a2c] transition border border-transparent hover:border-[#3c4043]"
+          data-prompt="How can I contact Hemant or view his profiles?">
+          <div class="text-sm font-medium text-[#e3e3e3] mb-1">Contact & Links</div>
+          <div class="text-xs text-[#9aa0a6]">LinkedIn, GitHub, LeetCode & email</div>
+        </button>
+      </div>
+    </div>
+
+    <div id="messages-feed" class="max-w-2xl mx-auto space-y-6 hidden"></div>
+  </main>
+
+  <footer class="px-4 pb-5 pt-2">
+    <form id="chat-form" class="max-w-2xl mx-auto relative flex items-center bg-[#1e1f20] rounded-full px-5 py-3 border border-[#3c4043] focus-within:border-[#8ab4f8] transition">
+      <input
+        id="user-input"
+        type="text"
+        placeholder="Ask about Hemant's skills, projects, or experience..."
+        autocomplete="off"
+        class="flex-1 bg-transparent text-sm text-[#e3e3e3] placeholder-[#8e918f] focus:outline-none"
+      />
+      <button type="submit" id="send-btn" class="ml-3 p-2 rounded-full bg-[#8ab4f8] text-[#131314] hover:bg-[#aecbfa] transition disabled:opacity-40">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </form>
+    <p class="text-center text-[11px] text-[#8e918f] mt-2">Powered by Groq & Hemant's Resume Knowledge Base</p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
